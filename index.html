@@ -2,11 +2,43 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lomek</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lomek لوميك</title>
+<style>
+body{font-family:sans-serif;background:#0f1220;color:#fff;margin:0;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{margin:0;font-size:32px}
+.pro{background:gold;color:#000;border:0;border-radius:20px;padding:8px 14px;font-weight:bold}
+.sub{color:#b8bdd6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.card{background:#1b2038;border-radius:16px;padding:16px;min-height:90px}
+.card b{font-size:19px}
+.plus{float:left;background:#6c5cff;color:#fff;border:0;width:34px;height:34px;border-radius:50%;font-size:22px}
+.branch{display:inline-block;background:#2b335c;border-radius:14px;padding:5px 10px;margin:8px 0 0 6px;font-size:14px}
+</style>
 </head>
-<body style="font-family:sans-serif;text-align:center;padding:50px;background:#111;color:white">
-<h1>Lomek</h1>
-<p>اشتغل التطبيق</p>
+<body>
+<header><h1>لوميك</h1><button class="pro">اشترك برو</button></header>
+<p class="sub">اختار صفك، ودوس + حتى تضيف فرع</p>
+<div class="grid" id="grid"></div>
+<script>
+const grades=["الأول ابتدائي","الثاني ابتدائي","الثالث ابتدائي","الرابع ابتدائي","الخامس ابتدائي","السادس ابتدائي","الأول متوسط","الثاني متوسط","الثالث متوسط","الرابع اعدادي","الخامس اعدادي","السادس اعدادي","الأول كلية","الثاني كلية","الثالث كلية","الرابع كلية"];
+let branches=JSON.parse(localStorage.getItem("branches")||"{}");
+function draw(){
+ grid.innerHTML="";
+ grades.forEach(g=>{
+  let d=document.createElement("div");d.className="card";
+  d.innerHTML="<button class='plus'>+</button><b>"+g+"</b><div></div>";
+  let box=d.querySelector("div");
+  (branches[g]||[]).forEach(b=>{let s=document.createElement("span");s.className="branch";s.textContent=b;box.appendChild(s)});
+  d.querySelector(".plus").onclick=()=>{
+   let name=prompt("اكتب اسم الفرع الجديد لصف "+g);
+   if(name){branches[g]=branches[g]||[];branches[g].push(name);localStorage.setItem("branches",JSON.stringify(branches));draw()}
+  };
+  grid.appendChild(d);
+ });
+}
+draw();
+</script>
 </body>
 </html>
