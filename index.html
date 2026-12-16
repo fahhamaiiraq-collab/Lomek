@@ -1,115 +1,561 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>لوميك</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#10182d">
+<title>لوميك | LOMIC</title>
+
 <style>
-body{margin:0;font-family:system-ui;background:#0b1220;color:#fff;padding:18px 14px 95px;-webkit-user-select:none;user-select:none}
-h1{text-align:center;margin:10px 0 2px}.sub{text-align:center;color:#9fb3c8;margin-bottom:16px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.wrap{position:relative}
-.card{background:#1b2a4a;border:1px solid #2c4470;border-radius:18px;padding:34px 8px;text-align:center;font-size:18px;cursor:pointer;min-height:52px}
-.plus{position:absolute;top:6px;left:6px;width:38px;height:38px;border-radius:50%;background:#16a34a;color:#fff;font-size:26px;line-height:36px;text-align:center;cursor:pointer;z-index:2}
-button{width:100%;padding:15px;border:0;border-radius:16px;background:#2563eb;color:#fff;font-size:18px;margin-top:12px}
-.green{background:#16a34a}.gray{background:#334155}.red{background:#dc2626}.gold{background:#b45309}
-input,select,textarea{width:100%;box-sizing:border-box;padding:15px;border-radius:16px;border:1px solid #2c4470;background:#131f38;color:#fff;font-size:17px;margin-top:12px}
-.hide{display:none!important}
-.book{background:#1b2a4a;border-radius:16px;padding:18px;margin-top:12px;font-size:18px;cursor:pointer;line-height:1.9}
-.nav{position:fixed;bottom:0;right:0;left:0;background:#101a30;display:flex;justify-content:space-around;padding:15px 5px;font-size:16px;border-top:1px solid #24365c}
-.nav span{cursor:pointer}
-#out{background:#131f38;border-radius:16px;padding:16px;margin-top:14px;line-height:1.9;min-height:70px}
-img.appimg{width:100%;border-radius:18px;margin-top:12px}
+*{box-sizing:border-box}
+body{
+ margin:0;background:#10182d;color:#fff;
+ font-family:Tahoma,Arial,sans-serif;
+ direction:rtl;padding-bottom:25px
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;touch-action:manipulation}
+.top{
+ padding:22px 16px;background:#182440;
+ text-align:center;border-bottom:1px solid #293858
+}
+.logo{font-size:32px;font-weight:bold;color:#71e0ce}
+.logo small{display:block;font-size:12px;color:#a9b6cc;margin-top:5px}
+.container{max-width:600px;margin:auto;padding:16px}
+.card{
+ background:#1b2946;border:1px solid #304263;
+ border-radius:15px;padding:16px;margin-bottom:13px
+}
+h2{font-size:21px;margin:8px 0 16px}
+h3{font-size:17px;margin:5px 0 12px}
+p{line-height:1.8;color:#c1cce0}
+input,select,textarea{
+ width:100%;padding:13px;margin:7px 0;
+ border:1px solid #435675;border-radius:10px;
+ background:#111d34;color:white;outline:none;
+ min-height:45px
+}
+textarea{min-height:85px;resize:vertical}
+.btn{
+ width:100%;padding:13px;border:0;border-radius:10px;
+ background:#64d9c3;color:#102337;font-weight:bold;
+ margin:6px 0;min-height:46px
+}
+.secondary{background:#344665;color:white}
+.danger{background:#a63c51;color:white}
+.gold{background:#e5b957;color:#252016}
+.smallbtn{width:auto;padding:9px 13px;min-height:38px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.plan{border:1px solid #526584;padding:14px;border-radius:12px}
+.plan strong{font-size:23px;color:#72e2cd}
+.hidden{display:none!important}
+.muted{color:#9eacc5;font-size:13px}
+.badge{
+ display:inline-block;background:#314966;
+ padding:6px 10px;border-radius:20px;font-size:12px
+}
+.item{
+ padding:12px;background:#243653;border-radius:10px;
+ margin:8px 0;overflow-wrap:anywhere
+}
+.item a{color:#72e2cd}
+.notice{
+ background:#544522;padding:12px;border-radius:10px;
+ color:#ffe3a0;margin:10px 0
+}
+.center{text-align:center}
+hr{border:0;border-top:1px solid #354765;margin:15px 0}
+footer{text-align:center;color:#8190aa;font-size:12px;padding:20px}
 </style>
 </head>
+
 <body>
-<div id="login">
-<h1 onclick="tapReset()">لوميك 📚</h1><div class="sub">تسجيل الدخول</div>
-<input id="loginEmail" type="email" placeholder="الايميل">
-<input id="loginPass" type="password" placeholder="كلمة السر">
-<button onclick="doLogin()">دخول</button>
-<button class="gray" onclick="show('register')">ما عندي حساب، تكوين حساب</button>
-</div>
-<div id="register" class="hide">
-<h1>تكوين حساب</h1><div class="sub">حسابك يبقى وياك ويتقدم وياك كل سنة</div>
-<input id="regName" placeholder="الاسم">
-<input id="regPhone" placeholder="رقم الهاتف">
-<input id="regEmail" type="email" placeholder="الايميل">
-<input id="regPass" type="password" placeholder="كلمة السر">
-<select id="regGrade"></select>
-<input id="regBranch" placeholder="الفرع، مثال: علمي">
-<button class="green" onclick="doRegister()">تكوين الحساب</button>
-<button class="gray" onclick="show('login')">عندي حساب، تسجيل دخول</button>
-</div>
-<div id="home" class="hide">
-<h1 onclick="tapAdmin()">لوميك 📚</h1><div class="sub">اختر صفك، والزائد ينسخ مربع فرع جديد</div>
-<img id="appImg" class="appimg hide">
-<div id="posts"></div>
-<div class="grid" id="boxes"></div>
-</div>
-<div id="bookPage" class="hide">
-<h1 id="boxTitle"></h1><div class="sub">الكتب مجانا</div>
-<div id="books"></div>
-<button onclick="addBook()">+ إضافة كتاب</button>
-<button class="gray" onclick="show('home')">رجوع</button>
-</div>
-<div id="ask" class="hide">
-<h1>اسأل 💬</h1><div class="sub">الجواب من كتابك بس</div>
-<input id="q" placeholder="اكتب سؤالك هنا">
-<button onclick="answer()">اسأل</button>
-<div id="out">الجواب يطلع هنا</div>
-</div>
-<div id="account" class="hide">
-<h1>حسابي 👤</h1><div id="accInfo"></div>
-<button class="gold" onclick="choosePlan('عادي')">اشترك عادي - 4000 - 12 سؤال باليوم</button>
-<button class="green" onclick="choosePlan('برو')">اشترك برو ⭐ - 8000 - 50 سؤال باليوم</button>
-<button class="gray" onclick="logout()">تسجيل خروج</button>
-</div>
-<div id="payPage" class="hide">
-<h1>الدفع 💳</h1><div id="payInfo"></div>
-<input id="payName" placeholder="اسمك مثل ما كتبته برسالة الدفع">
-<input id="payReceipt" placeholder="رابط الوصل او رقمه">
-<button class="green" onclick="submitPay()">دزيت الوصل، فعل اشتراكي</button>
-<button class="gray" onclick="show('account')">رجوع</button>
-</div>
-<div id="adminPage" class="hide">
-<h1>صفحة المدير ⚙️</h1><div id="adminInfo"></div>
-<h3>ارقام الدفع</h3>
-<input id="pay1" placeholder="الخانة 1 - ماستر">
-<input id="pay2" placeholder="الخانة 2 - زين كاش">
-<input id="pay3" placeholder="الخانة 3 - سوبر كي">
-<button class="green" onclick="savePay()">حفظ ارقام الدفع</button>
-<h3>صورة التطبيق</h3>
-<input id="appImgInput" placeholder="رابط صورة التطبيق">
-<button onclick="saveAppImg()">حفظ الصورة</button>
-<h3>انشر منشور للكل</h3>
-<textarea id="postText" placeholder="اكتب المنشور"></textarea>
-<button onclick="addPost()">نشر</button>
-<h3>طلبات الدفع للمراجعة</h3>
-<div id="pendingList"></div>
-<button class="gray" onclick="show('home')">رجوع</button>
-</div>
-<div class="nav hide" id="nav">
-<span onclick="show('home')">🏠 الرئيسية</span>
-<span onclick="show('ask')">💬 اسأل</span>
-<span onclick="drawAccount();show('account')">👤 حسابي</span>
-</div>
+
+<header class="top">
+ <div class="logo" id="homeLogo" onclick="logoTap('home')">
+  لوميك
+  <small>LOMIC • طريقك إلى التفوق</small>
+ </div>
+</header>
+
+<main class="container">
+
+<!-- الرئيسية -->
+<section id="home">
+ <div class="card center">
+  <h2>أهلاً بك في لوميك</h2>
+  <p>مكتبتك الدراسية ومساعدك للتعلم من الأول الابتدائي إلى الرابع الجامعي.</p>
+  <button class="btn" onclick="show('login')">تسجيل الدخول</button>
+  <button class="btn secondary" onclick="show('register')">إنشاء حساب جديد</button>
+ </div>
+
+ <div id="publicPosts"></div>
+
+ <div class="card">
+  <h3>ماذا يقدم لوميك؟</h3>
+  <p>📚 كتب دراسية بصيغة PDF.</p>
+  <p>🎓 صفوف وفروع دراسية متعددة.</p>
+  <p>🤖 مساعد دراسي حسب الكتب المتاحة.</p>
+ </div>
+</section>
+
+<!-- تسجيل الدخول -->
+<section id="login" class="hidden">
+ <div class="card">
+  <h2>تسجيل الدخول</h2>
+  <div class="center logo" style="font-size:24px"
+       onclick="logoTap('reset')">لوميك</div>
+  <input id="loginEmail" placeholder="الإيميل">
+  <input id="loginPass" type="password" placeholder="كلمة السر">
+  <button class="btn" onclick="login()">دخول</button>
+  <button class="btn secondary" onclick="show('register')">إنشاء حساب</button>
+  <button class="btn secondary" onclick="show('home')">رجوع</button>
+ </div>
+</section>
+
+<!-- إنشاء حساب -->
+<section id="register" class="hidden">
+ <div class="card">
+  <h2>إنشاء حساب طالب</h2>
+  <input id="regName" placeholder="الاسم الكامل">
+  <input id="regPhone" type="tel" placeholder="رقم الهاتف">
+  <input id="regEmail" type="email" placeholder="البريد الإلكتروني">
+  <input id="regPass" type="password" placeholder="كلمة السر">
+  <select id="regGrade" onchange="registerBranches()"></select>
+  <select id="regBranch">
+   <option value="">اختر الفرع</option>
+  </select>
+  <button class="btn" onclick="register()">إنشاء الحساب</button>
+  <button class="btn secondary" onclick="show('login')">رجوع للدخول</button>
+ </div>
+</section>
+
+<!-- صفحة الطالب -->
+<section id="student" class="hidden">
+ <div class="card">
+  <h2 id="welcome"></h2>
+  <span class="badge" id="studentGrade"></span>
+  <div id="subscriptionInfo"></div>
+  <div id="expiryNotice"></div>
+  <button class="btn gold" onclick="show('plans')">الاشتراكات</button>
+  <button class="btn secondary" onclick="show('library')">المكتبة والكتب</button>
+  <button class="btn secondary" onclick="show('assistant')">المساعد الدراسي</button>
+  <button class="btn secondary" onclick="show('payment')">الدفع وإرسال الوصل</button>
+  <button class="btn secondary" onclick="show('home')">الرئيسية</button>
+  <button class="btn danger" onclick="logout()">تسجيل الخروج</button>
+ </div>
+</section>
+
+<!-- الاشتراكات -->
+<section id="plans" class="hidden">
+ <h2>اختر اشتراكك</h2>
+ <div class="grid">
+  <div class="plan">
+   <h3>عادي</h3>
+   <strong>4,000</strong>
+   <p>دينار / شهر</p>
+   <p>12 سؤال يومياً</p>
+   <button class="btn" onclick="choosePlan('عادي')">اشتراك عادي</button>
+  </div>
+  <div class="plan">
+   <h3>برو ⭐</h3>
+   <strong>8,000</strong>
+   <p>دينار / شهر</p>
+   <p>50 سؤال يومياً</p>
+   <button class="btn gold" onclick="choosePlan('برو')">اشتراك برو</button>
+  </div>
+ </div>
+ <button class="btn secondary" onclick="show('student')">رجوع</button>
+</section>
+
+<!-- الدفع -->
+<section id="payment" class="hidden">
+ <div class="card">
+  <h2>الدفع والاشتراك</h2>
+  <div id="paymentNumbers"></div>
+  <p>اختر وسيلة الدفع المناسبة، واكتب اسمك في رسالة الدفع حتى يستطيع المدير مطابقة الوصل.</p>
+  <input id="payName" placeholder="اسم صاحب التحويل">
+  <input id="payAmount" placeholder="مبلغ التحويل" type="number">
+  <input id="payMethod" placeholder="طريقة الدفع">
+  <input id="payReference" placeholder="رقم الحوالة أو ملاحظات">
+  <label>صورة الوصل:</label>
+  <input type="file" id="receipt" accept="image/*">
+  <button class="btn" onclick="sendPayment()">إرسال طلب الاشتراك</button>
+  <div id="paymentStatus"></div>
+  <button class="btn secondary" onclick="show('student')">رجوع</button>
+ </div>
+</section>
+
+<!-- المكتبة -->
+<section id="library" class="hidden">
+ <div class="card">
+  <h2>المكتبة الدراسية 📚</h2>
+  <div id="libraryBooks"></div>
+  <button class="btn secondary" onclick="show('student')">رجوع</button>
+ </div>
+</section>
+
+<!-- المساعد -->
+<section id="assistant" class="hidden">
+ <div class="card">
+  <h2>المساعد الدراسي 🤖</h2>
+  <p>اكتب سؤالك الدراسي هنا.</p>
+  <div id="questionCounter"></div>
+  <textarea id="questionText" placeholder="اكتب سؤالك..."></textarea>
+  <button class="btn" onclick="askQuestion()">إرسال السؤال</button>
+  <div id="answerArea"></div>
+  <button class="btn secondary" onclick="show('student')">رجوع</button>
+ </div>
+</section>
+
+<!-- المدير -->
+<section id="admin" class="hidden">
+ <div class="card">
+  <h2>لوحة المدير 🔐</h2>
+  <div id="adminStats"></div>
+  <hr>
+  <h3>إضافة فرع جديد</h3>
+  <select id="newBranchGrade"></select>
+  <input id="newBranchName" placeholder="اسم الفرع">
+  <button class="btn" onclick="addBranch()">إضافة الفرع +</button>
+  <hr>
+  <h3>إضافة كتاب PDF</h3>
+  <select id="bookGrade"></select>
+  <select id="bookBranch"></select>
+  <input id="bookName" placeholder="اسم الكتاب">
+  <input id="bookURL" placeholder="رابط ملف PDF">
+  <button class="btn" onclick="addBook()">إضافة كتاب +</button>
+  <hr>
+  <h3>إدارة طلبات الدفع</h3>
+  <div id="pendingPayments"></div>
+  <hr>
+  <h3>تغيير أرقام الدفع</h3>
+  <input id="number1" placeholder="رقم الدفع الأول">
+  <input id="number2" placeholder="رقم الدفع الثاني">
+  <input id="number3" placeholder="رقم الدفع الثالث">
+  <button class="btn" onclick="saveNumbers()">حفظ أرقام الدفع</button>
+  <hr>
+  <h3>نشر منشور للطلاب</h3>
+  <textarea id="postText" placeholder="اكتب المنشور للجميع"></textarea>
+  <button class="btn" onclick="publishPost()">نشر المنشور</button>
+  <hr>
+  <h3>تغيير صورة التطبيق</h3>
+  <input id="appImage" type="file" accept="image/*">
+  <button class="btn" onclick="changeImage()">تغيير الصورة</button>
+  <div id="imagePreview"></div>
+  <hr>
+  <h3>تغيير الرقم السري للمدير</h3>
+  <input id="newPin" type="password" placeholder="الرقم السري الجديد">
+  <button class="btn" onclick="changePin()">حفظ الرقم السري</button>
+  <button class="btn danger" onclick="closeAdmin()">إغلاق لوحة المدير</button>
+ </div>
+</section>
+
+</main>
+
+<footer>LOMIC © 2026</footer>
+
 <script>
-const grades=["الأول ابتدائي","الثاني ابتدائي","الثالث ابتدائي","الرابع ابتدائي","الخامس ابتدائي","السادس ابتدائي","الأول متوسط","الثاني متوسط","الثالث متوسط","الرابع اعدادي","الخامس اعدادي","السادس اعدادي","الأول كلية","الثاني كلية","الثالث كلية","الرابع كلية"];
-let boxes=JSON.parse(localStorage.getItem("lomekBoxes")||"null");
-if(!boxes)boxes=grades.map(g=>({name:g,books:[]}));
-let current=null,selectedPlan="",tapsA=0,tapsR=0;
-function save(){localStorage.setItem("lomekBoxes",JSON.stringify(boxes))}
-function getAccounts(){return JSON.parse(localStorage.getItem("lomekAccounts")||"[]")}
-function setAccounts(a){localStorage.setItem("lomekAccounts",JSON.stringify(a))}
-function getUser(){return JSON.parse(localStorage.getItem("lomekAccount")||"null")}
-function getPay(){return JSON.parse(localStorage.getItem("lomekPay")||'{"p1":"","p2":"","p3":""}')}
-function getPosts(){return JSON.parse(localStorage.getItem("lomekPosts")||"[]")}
-function show(id){["login","register","home","bookPage","ask","account","payPage","adminPage"].forEach(x=>document.getElementById(x).classList.add("hide"));document.getElementById(id).classList.remove("hide");document.getElementById("nav").classList.toggle("hide",id==="login"||id==="register");if(id==="home")drawHome();}
-grades.forEach(g=>{let o=document.createElement("option");o.textContent=g;regGrade.appendChild(o)});
-function admin(){let pin=localStorage.getItem("lomekPin");if(!pin){pin=prompt("اختار رقم سري الك وحدك");if(!pin)return false;localStorage.setItem("lomekPin",pin);alert("انحفظ رقمك السري");return true}if(prompt("اكتب الرقم السري")!==pin){alert("الرقم غلط");return false}return true;}
-function tapAdmin(){tapsA++;if(tapsA>=5){tapsA=0;openAdmin();}}
-function tapReset(){tapsR++;if(tapsR>=5){tapsR=0;if(confirm("تصفر رمز المدير؟")){localStorage.removeItem("lomekPin");alert("انصفر، هسه اختار رقم جديد");}}}
-function drawHome(){drawBoxes();let img=localStorage.getItem("lomekAppImg")||"";let el=document.getElementById("appImg");if(img){el.src=img;el.classList.remove("hide")}else el.classList.add("hide");document.getElementById("posts").innerHTML=getPosts().map(x=>"<div class='book'>📢 "+x+"</div>").join("");checkExpiry();}
-function drawBoxes(){let grid=document.getElementById("boxes");grid.innerHTML="";boxes.forEach((b,i)=>{let w=document.createElement("div");w.className="wrap";let c=document.createElement("div");c.className="card";c.textContent=b.name;c.onclick=()=>{current=b;boxTitle.textContent=b.name;drawBooks();show("bookPage")};let p=document.createElement("div");p.className="plus";p.textContent="+";p.onclick=e=>{e.stopPropagation();if(!admin())return;let name=prompt("كمل اسم الفرع",b.name+" ");if(!name||!name.trim())return;boxes.splice(i+1,0,{name:name.trim(),books:[]});save();drawBoxes();};w.appendChild(c);w.appendChild(p);grid.appendChild(w);});}
-function drawBooks(){books.innerHTML=current.books.length?"":"<div class='sub'>بعد ماكو كتب هنا</div>";current
+// البيانات
+const grades = [
+ "الأول الابتدائي","الثاني الابتدائي","الثالث الابتدائي",
+ "الرابع الابتدائي","الخامس الابتدائي","السادس الابتدائي",
+ "الأول المتوسط","الثاني المتوسط","الثالث المتوسط",
+ "الرابع الإعدادي","الخامس الإعدادي","السادس الإعدادي",
+ "الأول الجامعي","الثاني الجامعي","الثالث الجامعي","الرابع الجامعي"
+];
+
+const defaults = {
+ branches:{},
+ books:[],
+ users:[],
+ payments:[],
+ posts:[],
+ numbers:["","", ""],
+ pin:"123456",
+ image:"",
+};
+
+let data;
+try{
+ data=JSON.parse(localStorage.getItem("lomicData"))||defaults;
+}catch(e){data=defaults}
+
+let current=null;
+let selectedPlan="عادي";
+let homeClicks=0,resetClicks=0;
+
+function save(){
+ localStorage.setItem("lomicData",JSON.stringify(data));
+}
+function get(id){return document.getElementById(id)}
+function esc(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
+function show(id){
+ document.querySelectorAll("main section").forEach(x=>x.classList.add("hidden"));
+ get(id).classList.remove("hidden");
+ if(id==="library")renderBooks();
+ if(id==="student")renderStudent();
+ if(id==="admin")renderAdmin();
+ if(id==="payment")renderPayment();
+ if(id==="home")renderPosts();
+}
+function fillGrades(){
+ ["regGrade","newBranchGrade","bookGrade"].forEach(id=>{
+ get(id).innerHTML=grades.map(g=>`<option>${g}</option>`).join("");
+ });
+}
+function branchesFor(grade){
+ return data.branches[grade]||["عام"];
+}
+function registerBranches(){
+ let grade=get("regGrade").value;
+ get("regBranch").innerHTML=branchesFor(grade).map(b=>
+ `<option>${esc(b)}</option>`).join("");
+}
+function register(){
+ let name=get("regName").value.trim(),
+ phone=get("regPhone").value.trim(),
+ email=get("regEmail").value.trim().toLowerCase(),
+ pass=get("regPass").value,
+ grade=get("regGrade").value,
+ branch=get("regBranch").value;
+ if(!name||!phone||!email||!pass){alert("أكمل جميع الخانات");return}
+ if(data.users.some(u=>u.email===email)){alert("هذا البريد مسجل مسبقاً");return}
+ data.users.push({
+ id:Date.now(),name,phone,email,pass,grade,branch,
+ plan:"",expiry:0,approved:false,questions:0,questionDate:""
+ });
+ save();alert("تم إنشاء الحساب بنجاح");
+ show("login");
+}
+function login(){
+ let email=get("loginEmail").value.trim().toLowerCase(),
+ pass=get("loginPass").value;
+ let u=data.users.find(x=>x.email===email&&x.pass===pass);
+ if(!u){alert("بيانات الدخول غير صحيحة");return}
+ current=u;
+ show("student");
+}
+function logout(){current=null;show("home")}
+function renderStudent(){
+ if(!current)return;
+ get("welcome").textContent="أهلاً "+current.name;
+ get("studentGrade").textContent=current.grade+" - "+current.branch;
+ let active=current.expiry>Date.now();
+ get("subscriptionInfo").innerHTML=active?
+ `<p>اشتراكك: <b>${esc(current.plan)}</b> | فعال</p>`:
+ `<p>لا يوجد اشتراك فعال حالياً.</p>`;
+ let days=Math.ceil((current.expiry-Date.now())/86400000);
+ get("expiryNotice").innerHTML=active&&days<=2?
+ `<div class="notice">اشتراكك سوف ينتهي بعد ${days} يوم. جدد اشتراكك.</div>`:"";
+}
+function choosePlan(p){
+ selectedPlan=p;
+ show("payment");
+ get("payAmount").value=p==="برو"?8000:4000;
+}
+function renderPayment(){
+ get("paymentNumbers").innerHTML=data.numbers.map((n,i)=>
+ `<div class="item">رقم الدفع ${i+1}: <b>${esc(n||"لم يحدد بعد")}</b></div>`).join("");
+}
+function sendPayment(){
+ if(!current){alert("سجل الدخول أولاً");return}
+ let name=get("payName").value.trim();
+ let amount=get("payAmount").value;
+ if(!name||!amount){alert("اكتب الاسم والمبلغ");return}
+ let f=get("receipt").files[0];
+ const complete=(receipt)=>{
+ data.payments.push({
+ id:Date.now(),userId:current.id,name,amount,
+ method:get("payMethod").value,
+ reference:get("payReference").value,
+ plan:Number(amount)>=8000?"برو":"عادي",
+ receipt, status:"مراجعة مبدئية"
+ });
+ save();
+ get("paymentStatus").innerHTML='<div class="notice">وصل طلبك. بانتظار مراجعة المدير.</div>';
+ };
+ if(f){
+ if(f.size>700000){alert("حجم الصورة كبير. اختر صورة أصغر من 700 كيلوبايت.");return}
+ let reader=new FileReader();
+ reader.onload=()=>complete(reader.result);
+ reader.readAsDataURL(f);
+ }else complete("");
+}
+function renderBooks(){
+ let list=data.books.filter(b=>b.grade===current.grade&&
+ (!b.branch||b.branch===current.branch||b.branch==="عام"));
+ get("libraryBooks").innerHTML=list.length?list.map(b=>
+ `<div class="item"><b>${esc(b.name)}</b><br>
+ <a href="${esc(b.url)}" target="_blank" rel="noopener">فتح الكتاب PDF</a></div>`
+ ).join(""):"<p>لا توجد كتب مضافة لهذا الصف حالياً.</p>";
+}
+function askQuestion(){
+ if(!current){alert("سجل الدخول");return}
+ if(current.expiry<Date.now()){alert("يجب تفعيل اشتراكك أولاً");show("plans");return}
+ let today=new Date().toLocaleDateString("en-CA");
+ if(current.questionDate!==today){current.questionDate=today;current.questions=0}
+ let limit=current.plan==="برو"?50:12;
+ if(current.questions>=limit){alert("انتهت أسئلتك اليومية. عد غداً.");return}
+ let q=get("questionText").value.trim();
+ if(!q){alert("اكتب السؤال أولاً");return}
+ current.questions++;
+ save();
+ get("questionCounter").textContent=`استخدمت ${current.questions} من ${limit} سؤال اليوم.`;
+ get("answerArea").innerHTML=
+ `<div class="notice">تم تسجيل سؤالك. هذه النسخة التجريبية لا تحتوي على محرك ذكاء اصطناعي بعد. يجب ربطها بخادم ذكاء اصطناعي مقيد بكتب صفك حتى تحصل على الإجابة الصحيحة.</div>`;
+ get("questionText").value="";
+}
+function logoTap(where){
+ if(where==="home"){
+ homeClicks++;
+ if(homeClicks>=5){
+ homeClicks=0;
+ let pin=prompt("الرقم السري للمدير");
+ if(pin===data.pin)show("admin");
+ else if(pin!==null)alert("الرقم السري غير صحيح");
+ }
+ }else{
+ resetClicks++;
+ if(resetClicks>=5){
+ resetClicks=0;
+ let p=prompt("تعيين رقم سري جديد للمدير");
+ if(p&&p.length>=4){
+ data.pin=p;save();alert("تم تغيير الرقم السري");
+ }else alert("الرمز يجب أن يكون 4 أرقام أو أكثر");
+ }
+ }
+}
+function closeAdmin(){show("home")}
+function addBranch(){
+ let g=get("newBranchGrade").value,
+ b=get("newBranchName").value.trim();
+ if(!b){alert("اكتب اسم الفرع");return}
+ if(!data.branches[g])data.branches[g]=["عام"];
+ if(!data.branches[g].includes(b))data.branches[g].push(b);
+ save();alert("تمت إضافة الفرع");renderAdmin();
+}
+function addBook(){
+ let grade=get("bookGrade").value,
+ branch=get("bookBranch").value||"عام",
+ name=get("bookName").value.trim(),
+ url=get("bookURL").value.trim();
+ if(!name||!url){alert("أكمل اسم الكتاب والرابط");return}
+ if(!/^https?:\/\//i.test(url)){alert("اكتب رابطاً يبدأ بـ https://");return}
+ data.books.push({grade,branch,name,url});
+ save();alert("تمت إضافة الكتاب");
+ get("bookName").value="";get("bookURL").value="";
+ renderAdmin();
+}
+function updateBookBranches(){
+ let g=get("bookGrade").value;
+ get("bookBranch").innerHTML=branchesFor(g).map(b=>
+ `<option>${esc(b)}</option>`).join("");
+}
+function saveNumbers(){
+ data.numbers=[get("number1").value,get("number2").value,get("number3").value];
+ save();alert("تم حفظ الأرقام");
+}
+function publishPost(){
+ let t=get("postText").value.trim();
+ if(!t){alert("اكتب المنشور");return}
+ data.posts.unshift(t);save();
+ get("postText").value="";alert("تم نشر المنشور");
+ renderAdmin();
+}
+function renderPosts(){
+ get("publicPosts").innerHTML=data.posts.map(p=>
+ `<div class="card"><b>📢 إعلان من لوميك</b><p>${esc(p)}</p></div>`
+ ).join("");
+}
+function changePin(){
+ let p=get("newPin").value;
+ if(p.length<4){alert("الرمز يجب أن يكون 4 خانات على الأقل");return}
+ data.pin=p;save();alert("تم تغيير الرمز");
+}
+function changeImage(){
+ let f=get("appImage").files[0];
+ if(!f)return alert("اختر صورة");
+ if(f.size>500000){alert("الصورة كبيرة جداً");return}
+ let r=new FileReader();
+ r.onload=()=>{
+ data.image=r.result;save();
+ get("imagePreview").innerHTML=`<img src="${data.image}" style="width:90px;border-radius:12px">`;
+ alert("تم حفظ الصورة");
+ };
+ r.readAsDataURL(f);
+}
+function renderAdmin(){
+ let normal=data.users.filter(u=>u.plan==="عادي"&&u.expiry>Date.now()).length;
+ let pro=data.users.filter(u=>u.plan==="برو"&&u.expiry>Date.now()).length;
+ get("adminStats").innerHTML=`
+ <div class="grid">
+ <div class="item">المشتركون العادي: <b>${normal}</b></div>
+ <div class="item">مشتركو برو: <b>${pro}</b></div>
+ <div class="item">جميع الحسابات: <b>${data.users.length}</b></div>
+ <div class="item">الكتب: <b>${data.books.length}</b></div>
+ </div>`;
+ get("pendingPayments").innerHTML=data.payments.map(p=>{
+ let u=data.users.find(x=>x.id===p.userId);
+ return `<div class="item">
+ <b>${esc(p.name)}</b><br>
+ الطالب: ${esc(u?.name||"غير معروف")}<br>
+ المبلغ: ${esc(p.amount)}<br>
+ الخطة: ${esc(p.plan)}<br>
+ الحالة: ${esc(p.status)}<br>
+ ${p.reference?`ملاحظات: ${esc(p.reference)}<br>`:""}
+ ${p.receipt?`<a href="${p.receipt}" target="_blank">عرض الوصل</a><br>`:"لا توجد صورة وصل<br>"}
+ <button class="btn smallbtn" onclick="approve(${p.id})">موافقة</button>
+ <button class="btn danger smallbtn" onclick="reject(${p.id})">إلغاء</button>
+ </div>`;
+ }).join("")||"<p>لا توجد طلبات دفع.</p>";
+ get("number1").value=data.numbers[0]||"";
+ get("number2").value=data.numbers[1]||"";
+ get("number3").value=data.numbers[2]||"";
+ get("newBranchGrade").value=grades[0];
+ get("bookGrade").value=grades[0];
+ updateBookBranches();
+}
+function approve(id){
+ let p=data.payments.find(x=>x.id===id);
+ let u=data.users.find(x=>x.id===p.userId);
+ if(!p||!u)return;
+ let amount=Number(p.amount);
+ if(amount!==4000&&amount!==8000){alert("المبلغ غير مطابق للاشتراكات");return}
+ u.plan=amount===8000?"برو":"عادي";
+ u.expiry=Date.now()+30*86400000;
+ u.approved=true;
+ p.status="مقبول";
+ save();renderAdmin();
+}
+function reject(id){
+ let p=data.payments.find(x=>x.id===id);
+ if(p)p.status="ملغى";
+ save();renderAdmin();
+}
+
+// تهيئة التطبيق
+fillGrades();
+registerBranches();
+renderPosts();
+get("regGrade").addEventListener("change",registerBranches);
+get("bookGrade").addEventListener("change",updateBookBranches);
+show("home");
+
+// أفضل محاولة لمنع بعض طرق النسخ ولقطات الشاشة.
+// لا يمكن ضمان منع تصوير الشاشة من المتصفح.
+document.addEventListener("contextmenu",e=>e.preventDefault());
+document.addEventListener("keydown",e=>{
+ if(e.key==="PrintScreen"){
+  document.body.style.filter="blur(10px)";
+  setTimeout(()=>document.body.style.filter="",1000);
+ }
+});
+</script>
+</body>
+</html>
