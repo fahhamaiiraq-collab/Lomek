@@ -5,24 +5,24 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>لوميك</title>
 <style>
-body{margin:0;font-family:system-ui;background:#0b1220;color:#fff;padding:18px 14px 95px}
+body{margin:0;font-family:system-ui;background:#0b1220;color:#fff;padding:18px 14px 95px;-webkit-user-select:none;user-select:none}
 h1{text-align:center;margin:10px 0 2px}.sub{text-align:center;color:#9fb3c8;margin-bottom:16px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .wrap{position:relative}
-.card{background:#1b2a4a;border:1px solid #2c4470;border-radius:18px;padding:34px 8px;text-align:center;font-size:18px;cursor:pointer;user-select:none;-webkit-user-select:none;min-height:52px}
+.card{background:#1b2a4a;border:1px solid #2c4470;border-radius:18px;padding:34px 8px;text-align:center;font-size:18px;cursor:pointer;min-height:52px}
 .plus{position:absolute;top:6px;left:6px;width:38px;height:38px;border-radius:50%;background:#16a34a;color:#fff;font-size:26px;line-height:36px;text-align:center;cursor:pointer;z-index:2}
 button{width:100%;padding:15px;border:0;border-radius:16px;background:#2563eb;color:#fff;font-size:18px;margin-top:12px}
-.green{background:#16a34a}.gray{background:#334155}
-input,select{width:100%;box-sizing:border-box;padding:15px;border-radius:16px;border:1px solid #2c4470;background:#131f38;color:#fff;font-size:17px;margin-top:12px}
+.green{background:#16a34a}.gray{background:#334155}.red{background:#dc2626}.gold{background:#b45309}
+input,select,textarea{width:100%;box-sizing:border-box;padding:15px;border-radius:16px;border:1px solid #2c4470;background:#131f38;color:#fff;font-size:17px;margin-top:12px}
 .hide{display:none}
 .book{background:#1b2a4a;border-radius:16px;padding:18px;margin-top:12px;font-size:18px;cursor:pointer;line-height:1.9}
 .nav{position:fixed;bottom:0;right:0;left:0;background:#101a30;display:flex;justify-content:space-around;padding:15px 5px;font-size:16px;border-top:1px solid #24365c}
 .nav span{cursor:pointer}
 #out{background:#131f38;border-radius:16px;padding:16px;margin-top:14px;line-height:1.9;min-height:70px}
+img.appimg{width:100%;border-radius:18px;margin-top:12px}
 </style>
 </head>
 <body>
-
 <div id="login">
 <h1>لوميك 📚</h1><div class="sub">تسجيل الدخول</div>
 <input id="loginEmail" type="email" placeholder="الايميل">
@@ -34,6 +34,7 @@ input,select{width:100%;box-sizing:border-box;padding:15px;border-radius:16px;bo
 <div id="register" class="hide">
 <h1>تكوين حساب</h1><div class="sub">حسابك يبقى وياك ويتقدم وياك كل سنة</div>
 <input id="regName" placeholder="الاسم">
+<input id="regPhone" placeholder="رقم الهاتف">
 <input id="regEmail" type="email" placeholder="الايميل">
 <input id="regPass" type="password" placeholder="كلمة السر">
 <select id="regGrade"></select>
@@ -44,6 +45,8 @@ input,select{width:100%;box-sizing:border-box;padding:15px;border-radius:16px;bo
 
 <div id="home" class="hide">
 <h1>لوميك 📚</h1><div class="sub">اختر صفك، والزائد ينسخ مربع فرع جديد</div>
+<img id="appImg" class="appimg hide">
+<div id="posts"></div>
 <div class="grid" id="boxes"></div>
 </div>
 
@@ -62,10 +65,38 @@ input,select{width:100%;box-sizing:border-box;padding:15px;border-radius:16px;bo
 </div>
 
 <div id="account" class="hide">
-<h1>حسابي 👤</h1>
-<div id="accInfo"></div>
-<button class="green" onclick="alert('عادي: 4000 شهري، 25000 سنوي، 12 سؤال باليوم\nبرو: 8000 شهري، 50000 سنوي، 50 سؤال باليوم')">اشترك برو ⭐</button>
-<button class="gray" onclick="localStorage.removeItem('lomekUser');show('login')">تسجيل خروج</button>
+<h1>حسابي 👤</h1><div id="accInfo"></div>
+<button class="gold" onclick="choosePlan('عادي')">اشترك عادي - 4000 - 12 سؤال باليوم</button>
+<button class="green" onclick="choosePlan('برو')">اشترك برو ⭐ - 8000 - 50 سؤال باليوم</button>
+<button onclick="openAdmin()">صفحة المدير / الاعدادات</button>
+<button class="gray" onclick="logout()">تسجيل خروج</button>
+</div>
+
+<div id="payPage" class="hide">
+<h1>الدفع 💳</h1><div id="payInfo"></div>
+<input id="payName" placeholder="اسمك مثل ما كتبته برسالة الدفع">
+<input id="payReceipt" placeholder="رابط الوصل او رقمه">
+<button class="green" onclick="submitPay()">دزيت الوصل، فعل اشتراكي</button>
+<button class="gray" onclick="show('account')">رجوع</button>
+</div>
+
+<div id="adminPage" class="hide">
+<h1>صفحة المدير ⚙️</h1><div id="adminInfo"></div>
+<h3>ارقام الدفع - انت تغيرها من هنا</h3>
+<input id="pay1" placeholder="الخانة 1 - مثال: ماستر">
+<input id="pay2" placeholder="الخانة 2 - مثال: زين كاش">
+<input id="pay3" placeholder="الخانة 3 - مثال: سوبر كي">
+<button class="green" onclick="savePay()">حفظ ارقام الدفع</button>
+<h3>صورة التطبيق</h3>
+<input id="appImgInput" placeholder="رابط صورة التطبيق">
+<button onclick="saveAppImg()">حفظ الصورة</button>
+<h3>انشر منشور للكل</h3>
+<textarea id="postText" placeholder="اكتب المنشور"></textarea>
+<button onclick="addPost()">نشر</button>
+<h3>طلبات الدفع للمراجعة</h3>
+<div id="pendingList"></div>
+<button class="red" onclick="resetPin()">نسيت رمز اضافة الكتب - اختار رمز جديد</button>
+<button class="gray" onclick="show('account')">رجوع</button>
 </div>
 
 <div class="nav hide" id="nav">
@@ -78,71 +109,37 @@ input,select{width:100%;box-sizing:border-box;padding:15px;border-radius:16px;bo
 const grades=["الأول ابتدائي","الثاني ابتدائي","الثالث ابتدائي","الرابع ابتدائي","الخامس ابتدائي","السادس ابتدائي","الأول متوسط","الثاني متوسط","الثالث متوسط","الرابع اعدادي","الخامس اعدادي","السادس اعدادي","الأول كلية","الثاني كلية","الثالث كلية","الرابع كلية"];
 let boxes=JSON.parse(localStorage.getItem("lomekBoxes")||"null");
 if(!boxes)boxes=grades.map(g=>({name:g,books:[]}));
-let current=null;
+let current=null, selectedPlan="";
 function save(){localStorage.setItem("lomekBoxes",JSON.stringify(boxes))}
-function show(id){
-["login","register","home","bookPage","ask","account"].forEach(x=>document.getElementById(x).classList.add("hide"));
-document.getElementById(id).classList.remove("hide");
-document.getElementById("nav").classList.toggle("hide",id==="login"||id==="register");
-}
+function getAccounts(){return JSON.parse(localStorage.getItem("lomekAccounts")||"[]")}
+function setAccounts(a){localStorage.setItem("lomekAccounts",JSON.stringify(a))}
+function getUser(){return JSON.parse(localStorage.getItem("lomekAccount")||"null")}
+function getPay(){return JSON.parse(localStorage.getItem("lomekPay")||'{"p1":"","p2":"","p3":""}')}
+function getPosts(){return JSON.parse(localStorage.getItem("lomekPosts")||"[]")}
+function show(id){["login","register","home","bookPage","ask","account","payPage","adminPage"].forEach(x=>document.getElementById(x).classList.add("hide"));document.getElementById(id).classList.remove("hide");document.getElementById("nav").classList.toggle("hide",id==="login"||id==="register");if(id==="home")drawHome();}
 grades.forEach(g=>{let o=document.createElement("option");o.textContent=g;regGrade.appendChild(o)});
-function admin(){
-let pin=localStorage.getItem("lomekPin");
-if(!pin){pin=prompt("اختار رقم سري الك وحدك");if(!pin)return false;localStorage.setItem("lomekPin",pin);alert("انحفظ رقمك السري");return true}
-if(prompt("اكتب الرقم السري")!==pin){alert("الرقم غلط");return false}
-return true;
-}
-function drawBoxes(){
-let grid=document.getElementById("boxes");grid.innerHTML="";
-boxes.forEach((b,i)=>{
-let w=document.createElement("div");w.className="wrap";
-let c=document.createElement("div");c.className="card";c.textContent=b.name;
-c.onclick=()=>{current=b;boxTitle.textContent=b.name;drawBooks();show("bookPage")};
-let p=document.createElement("div");p.className="plus";p.textContent="+";
-p.onclick=e=>{
-e.stopPropagation();
-if(!admin())return;
-let name=prompt("كمل اسم الفرع",b.name+" ");
-if(!name||!name.trim())return;
-boxes.splice(i+1,0,{name:name.trim(),books:[]});
-save();drawBoxes();
-};
-w.appendChild(c);w.appendChild(p);grid.appendChild(w);
-});
-}
-function drawBooks(){
-books.innerHTML=current.books.length?"":"<div class='sub'>بعد ماكو كتب هنا</div>";
-current.books.forEach(b=>{
-let d=document.createElement("div");d.className="book";d.textContent="📖 "+b.title;
-d.onclick=()=>window.open(b.link,"_blank");books.appendChild(d);
-});
-}
-function addBook(){
-if(!admin())return;
-let title=prompt("اسم الكتاب");if(!title)return;
-let link=prompt("رابط الكتاب PDF");if(!link)return;
-current.books.push({title:title,link:link});save();drawBooks();
-}
-function doRegister(){
-let u={name:regName.value,email:regEmail.value,pass:regPass.value,grade:regGrade.value,branch:regBranch.value,plan:"مجاني"};
-if(!u.name||!u.email||!u.pass)return alert("كمل الاسم والايميل وكلمة السر");
-localStorage.setItem("lomekAccount",JSON.stringify(u));
-localStorage.setItem("lomekUser",u.email);show("home");
-}
-function doLogin(){
-let u=JSON.parse(localStorage.getItem("lomekAccount")||"null");
-if(!u)return alert("ما عندك حساب بعد، سوي تكوين حساب");
-if(loginEmail.value!==u.email||loginPass.value!==u.pass)return alert("الايميل او كلمة السر غلط");
-localStorage.setItem("lomekUser",u.email);show("home");
-}
-function drawAccount(){
-let u=JSON.parse(localStorage.getItem("lomekAccount")||"{}");
-accInfo.innerHTML="<div class='book'>الاسم: "+(u.name||"")+"<br>الايميل: "+(u.email||"")+"<br>الصف: "+(u.grade||"")+"<br>الفرع: "+(u.branch||"")+"<br>الاشتراك: "+(u.plan||"مجاني")+"</div>";
-}
-function answer(){
-if(!q.value)return;
-out.textContent="سؤالك: "+q.value+" | الذكاء بعد ما انربط، هاي الواجهة بس";
-}
+function admin(){let pin=localStorage.getItem("lomekPin");if(!pin){pin=prompt("اختار رقم سري الك وحدك");if(!pin)return false;localStorage.setItem("lomekPin",pin);alert("انحفظ رقمك السري");return true}if(prompt("اكتب الرقم السري")!==pin){alert("الرقم غلط");return false}return true;}
+function resetPin(){if(!confirm("متأكد تصفر الرمز القديم؟"))return;localStorage.removeItem("lomekPin");alert("انصفر، اضغط اضافة كتاب واختار رمز جديد");}
+function drawHome(){drawBoxes();let img=localStorage.getItem("lomekAppImg")||"";let el=document.getElementById("appImg");if(img){el.src=img;el.classList.remove("hide")}else el.classList.add("hide");let p=document.getElementById("posts");p.innerHTML=getPosts().map(x=>"<div class='book'>📢 "+x+"</div>").join("");checkExpiry();}
+function drawBoxes(){let grid=document.getElementById("boxes");grid.innerHTML="";boxes.forEach((b,i)=>{let w=document.createElement("div");w.className="wrap";let c=document.createElement("div");c.className="card";c.textContent=b.name;c.onclick=()=>{current=b;boxTitle.textContent=b.name;drawBooks();show("bookPage")};let p=document.createElement("div");p.className="plus";p.textContent="+";p.onclick=e=>{e.stopPropagation();if(!admin())return;let name=prompt("كمل اسم الفرع",b.name+" ");if(!name||!name.trim())return;boxes.splice(i+1,0,{name:name.trim(),books:[]});save();drawBoxes();};w.appendChild(c);w.appendChild(p);grid.appendChild(w);});}
+function drawBooks(){books.innerHTML=current.books.length?"":"<div class='sub'>بعد ماكو كتب هنا</div>";current.books.forEach(b=>{let d=document.createElement("div");d.className="book";d.textContent="📖 "+b.title;d.onclick=()=>window.open(b.link,"_blank");books.appendChild(d);});}
+function addBook(){if(!admin())return;let title=prompt("اسم الكتاب");if(!title)return;let link=prompt("رابط الكتاب PDF");if(!link)return;current.books.push({title:title,link:link});save();drawBooks();}
+function doRegister(){let u={name:regName.value,phone:regPhone.value,email:regEmail.value,pass:regPass.value,grade:regGrade.value,branch:regBranch.value,plan:"مجاني",expiry:"",pending:false};if(!u.name||!u.phone||!u.email||!u.pass)return alert("كمل الاسم ورقم الهاتف والايميل وكلمة السر");let acc=getAccounts();acc=acc.filter(x=>x.email!==u.email);acc.push(u);setAccounts(acc);localStorage.setItem("lomekAccount",JSON.stringify(u));localStorage.setItem("lomekUser",u.email);show("home");}
+function doLogin(){let acc=getAccounts();let u=acc.find(x=>x.email===loginEmail.value);if(!u){let old=JSON.parse(localStorage.getItem("lomekAccount")||"null");if(old&&old.email===loginEmail.value)u=old;}if(!u)return alert("ما عندك حساب بعد، سوي تكوين حساب");if(loginPass.value!==u.pass)return alert("الايميل او كلمة السر غلط");localStorage.setItem("lomekAccount",JSON.stringify(u));localStorage.setItem("lomekUser",u.email);show("home");}
+function logout(){localStorage.removeItem("lomekUser");show("login");}
+function drawAccount(){let u=getUser()||{};accInfo.innerHTML="<div class='book'>الاسم: "+(u.name||"")+"<br>رقم الهاتف: "+(u.phone||"")+"<br>الايميل: "+(u.email||"")+"<br>الصف: "+(u.grade||"")+"<br>الفرع: "+(u.branch||"")+"<br>الاشتراك: "+(u.plan||"مجاني")+"<br>ينتهي: "+(u.expiry||"—")+"</div>";}
+function choosePlan(p){selectedPlan=p;let pay=getPay();payInfo.innerHTML="<div class='book'>اشتراك: "+p+"<br>1: "+(pay.p1||"—")+"<br>2: "+(pay.p2||"—")+"<br>3: "+(pay.p3||"—")+"<br><br>ادفع على واحد منهن، واكتب اسمك برسالة الدفع، وبعدين دز الوصل هنا</div>";show("payPage");}
+function submitPay(){let u=getUser();if(!u)return alert("سجل دخول اول");let d=new Date();d.setDate(d.getDate()+30);u.plan=selectedPlan||"برو";u.expiry=d.toISOString().slice(0,10);u.pending=true;u.receipt=payReceipt.value;u.payName=payName.value;localStorage.setItem("lomekAccount",JSON.stringify(u));let acc=getAccounts();acc=acc.map(x=>x.email===u.email?u:x);setAccounts(acc);alert("البوت وافق مبدئيا، اشتراكك شغال، والمدير راح يراجع الوصل");drawAccount();show("account");}
+function checkExpiry(){let u=getUser();if(!u||!u.expiry)return;let diff=Math.ceil((new Date(u.expiry)-new Date())/86400000);if(diff===2)alert("جدد اشتراكك سوف ينفذ بعد يومين");if(diff<0&&u.plan!=="مجاني"){u.plan="مجاني";localStorage.setItem("lomekAccount",JSON.stringify(u));alert("خلص اشتراكك، جدد حتى تكمل");}}
+function answer(){let u=getUser()||{plan:"مجاني"};let limit=u.plan==="برو"?50:u.plan==="عادي"?12:5;let today=new Date().toISOString().slice(0,10);let qa=JSON.parse(localStorage.getItem("lomekQA")||'{"date":"","count":0}');if(qa.date!==today){qa={date:today,count:0}}if(qa.count>=limit)return alert("وصلت حد اسئلة اليوم: "+limit);if(!q.value)return;qa.count++;localStorage.setItem("lomekQA",JSON.stringify(qa));out.textContent="سؤالك: "+q.value+" | الذكاء بعد ما انربط، هاي الواجهة بس";}
+function openAdmin(){if(!admin())return;let acc=getAccounts();let pro=acc.filter(x=>x.plan==="برو").length, normal=acc.filter(x=>x.plan==="عادي").length;let pay=getPay();pay1.value=pay.p1;pay2.value=pay.p2;pay3.value=pay.p3;adminInfo.innerHTML="<div class='book'>برو: "+pro+"<br>عادي: "+normal+"<br>الكل: "+acc.length+"</div>";pendingList.innerHTML=acc.filter(x=>x.pending).map(x=>"<div class='book'>"+x.name+" - "+x.plan+" - وصل: "+(x.receipt||"")+" <button class='red' onclick=\"revoke('"+x.email+"')\">الغاء</button></div>").join("")||"ماكو طلبات";show("adminPage");}
+function savePay(){localStorage.setItem("lomekPay",JSON.stringify({p1:pay1.value,p2:pay2.value,p3:pay3.value}));alert("انحفظت ارقام الدفع");}
+function saveAppImg(){localStorage.setItem("lomekAppImg",appImgInput.value);alert("انحفظت الصورة");}
+function addPost(){let arr=getPosts();arr.unshift(postText.value);localStorage.setItem("lomekPosts",JSON.stringify(arr));postText.value="";alert("اننشر");}
+function revoke(email){let acc=getAccounts();acc=acc.map(x=>x.email===email?{...x,plan:"مجاني",pending:false}:x);setAccounts(acc);let u=getUser();if(u&&u.email===email){u.plan="مجاني";u.pending=false;localStorage.setItem("lomekAccount",JSON.stringify(u));}openAdmin();}
+// منع لقطة الشاشة - حماية بالمتصفح فقط
+document.addEventListener("contextmenu",e=>e.preventDefault());
+document.addEventListener("keydown",e=>{if(e.key==="PrintScreen"||(e.ctrlKey&&["p","s","u"].includes(e.key.toLowerCase()))){e.preventDefault();alert("لقطة الشاشة ممنوعة");}});
 drawBoxes();
 if(localStorage.getItem("lomekUser"))show("home");
 </script>
